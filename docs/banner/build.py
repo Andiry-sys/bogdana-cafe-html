@@ -1,6 +1,7 @@
 """Builds the outdoor banner (3:1) in the site style: docs/banner/banner.html (open it in a browser to preview).
    pip install segno && python docs/banner/build.py && node docs/banner/render.js
-   Fonts, colours, seal logo and photo are taken from the site itself; QR codes are real."""
+   Fonts, colours and seal logo are taken from the site itself; QR codes are real.
+   pizza-print.jpg = the menu photo quattro-stagioni-1200.webp enlarged 3x with an ESRGAN neural network (for print)."""
 import re, pathlib, segno
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
