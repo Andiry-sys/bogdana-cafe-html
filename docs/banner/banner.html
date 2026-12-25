@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Банер — Піцерія Брусенки</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201E, U+2026, U+2039-203A, U+20AC, U+2116, U+2122, U+2212; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/inter-hryvnia-wght-normal.woff2') format('woff2'); unicode-range: U+20B4; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201E, U+2026, U+2039-203A, U+20AC, U+2116, U+2122, U+2212; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/playfair-display-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201E, U+2026, U+2039-203A, U+20AC, U+2116, U+2122, U+2212; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/playfair-display-cyrillic-wght-italic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('../../assets/fonts/playfair-display-hryvnia-wght-normal.woff2') format('woff2'); unicode-range: U+20B4; }
+@page { size: 3000px 1000px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { position: relative; width: 3000px; height: 1000px; overflow: hidden; background: #fbf6ee; color: #221e1b; font-family: 'Inter', sans-serif; }
+.photo { position: absolute; inset: 0; width: 3000px; height: 1000px; }
+.brand { position: absolute; left: 120px; top: 84px; display: flex; align-items: center; gap: 72px; }
+.seal { width: 400px; height: 400px; flex: none; }
+.kind { font-size: 74px; font-weight: 700; letter-spacing: 0.42em; line-height: 1; text-transform: uppercase; }
+.name { margin: 6px 0 0 -8px; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 238px; line-height: 1; white-space: nowrap; color: #c0341d; }
+.venue { margin-top: 44px; font-size: 56px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.dough { margin-top: 24px; font-size: 44px; font-weight: 500; line-height: 1; color: #6b625a; white-space: nowrap; }
+.links { position: absolute; left: 120px; top: 626px; display: flex; gap: 44px; }
+.link { display: flex; align-items: center; gap: 30px; }
+.qr { width: 290px; height: 290px; padding: 24px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 3px #ecdfcc; flex: none; }
+.qr__code { display: block; width: 100%; height: 100%; }
+.link small { display: block; font-size: 38px; font-weight: 500; color: #3b3430; }
+.link b { display: block; margin-top: 12px; font-size: 41px; font-weight: 700; line-height: 1.18; color: #c0341d; white-space: nowrap; }
+</style>
+</head>
+<body>
+<svg class="photo" viewBox="0 0 3000 1000">
+  <defs><clipPath id="arc"><circle cx="2560" cy="500" r="840"/></clipPath></defs>
+  <circle cx="2560" cy="500" r="868" fill="#c0341d"/>
+  <circle cx="2560" cy="500" r="850" fill="#fbf6ee"/>
+  <image href="../../assets/images/pizza/salami-1200.webp" x="1660" y="-20" width="1387" height="1040" preserveAspectRatio="xMidYMid slice" clip-path="url(#arc)"/>
+</svg>
+<div class="brand">
+  <svg viewBox="0 0 120 120" class="seal"><defs><path id="logo-arc-top" d="M19 60 A41 41 0 0 1 101 60"/><path id="logo-arc-bottom" d="M9.8 60 A50.2 50.2 0 0 0 110.2 60"/></defs><circle cx="60" cy="60" r="59" fill="#c0341d"/><circle cx="60" cy="60" r="55.4" fill="none" stroke="#fbf6ee" stroke-width="1.1"/><circle cx="60" cy="60" r="35.6" fill="none" stroke="#fbf6ee" stroke-width="1.1"/><circle cx="60" cy="60" r="32" fill="#fbf6ee"/><g fill="#fbf6ee" font-family="Inter, sans-serif" font-weight="800" font-size="12.4" letter-spacing="2.6" text-anchor="middle"><text><textPath href="#logo-arc-top" startOffset="50%">ПІЦЕРІЯ</textPath></text><text><textPath href="#logo-arc-bottom" startOffset="50%">БРУСЕНКИ</textPath></text></g><path transform="translate(14.6 60)" d="M0-3.4 1 -1 3.4 0 1 1 0 3.4-1 1-3.4 0-1-1z" fill="#d9a441"/><path transform="translate(105.4 60)" d="M0-3.4 1 -1 3.4 0 1 1 0 3.4-1 1-3.4 0-1-1z" fill="#d9a441"/><g transform="translate(60 61.5) scale(1.42)"><path d="M-15 -9.5 Q0 -17.5 15 -9.5 L0 17 Z" fill="#f3c95a" stroke="#8f2512" stroke-width="1.6" stroke-linejoin="round"/><path d="M-15.6 -9.6 Q0 -18.4 15.6 -9.6" fill="none" stroke="#d9a441" stroke-width="5.2" stroke-linecap="round"/><path d="M-15.6 -9.6 Q0 -18.4 15.6 -9.6" fill="none" stroke="#8f2512" stroke-width="1.4" stroke-linecap="round" transform="translate(0 -2.4)" opacity=".0"/><circle cx="-4.6" cy="-3.2" r="3.1" fill="#c0341d"/><circle cx="5" cy="-1.4" r="2.8" fill="#c0341d"/><circle cx="0.4" cy="6.4" r="2.4" fill="#c0341d"/><path d="M4.6 -8.6c2.6-.6 4.8.6 5.4 2.9-2.6.7-4.8-.5-5.4-2.9z" fill="#2f6b3a"/></g></svg>
+  <div>
+    <p class="kind">Піцерія</p>
+    <p class="name">Брусенки</p>
+    <p class="venue">у магазині-кафе «Богдана»</p>
+    <p class="dough">Піца на живій заквасці, без дріжджів</p>
+  </div>
+</div>
+<div class="links">
+  <div class="link"><div class="qr"><svg viewBox="0 0 29 29" class="qr__code"><path class="qrline" stroke="#221e1b" d="M0 0.5h7m1 0h5m1 0h4m1 0h1m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h2m6 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h2m1 0h5m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h4m2 0h3m-19 1h2m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h5m-29 1h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m4 0h3m1 0h1m2 0h1m-26 1h4m2 0h1m2 0h3m2 0h2m4 0h3m1 0h2m-29 1h3m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h6m2 0h1m-26 1h2m2 0h2m2 0h4m2 0h2m1 0h2m1 0h2m-24 1h1m1 0h4m3 0h1m4 0h1m1 0h2m2 0h4m4 0h1m-29 1h1m5 0h4m3 0h1m4 0h1m1 0h2m1 0h1m2 0h3m-28 1h1m1 0h3m2 0h4m1 0h1m2 0h4m1 0h3m-24 1h3m1 0h5m3 0h1m3 0h3m1 0h4m1 0h1m1 0h2m-26 1h2m4 0h3m2 0h4m2 0h3m4 0h2m-29 1h1m1 0h1m1 0h3m6 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h4m-28 1h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h3m1 0h1m1 0h3m2 0h2m-29 1h1m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h8m2 0h1m-20 1h6m2 0h1m3 0h1m3 0h1m3 0h1m-29 1h7m1 0h2m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m-29 1h1m5 0h1m3 0h1m3 0h1m2 0h2m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h6m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m4 0h2m2 0h1m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m2 0h1m3 0h2m3 0h1m-29 1h1m5 0h1m1 0h5m2 0h1m1 0h5m1 0h1m3 0h1m-28 1h7m2 0h1m2 0h1m1 0h1m1 0h2m1 0h3m2 0h1m2 0h2"/></svg></div><div><small>Меню на сайті</small><b>pizza-brusenky.com.ua</b></div></div>
+  <div class="link"><div class="qr"><svg viewBox="0 0 33 33" class="qr__code"><path class="qrline" stroke="#221e1b" d="M0 0.5h7m1 0h2m1 0h1m3 0h1m1 0h4m1 0h2m2 0h7m-33 1h1m5 0h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m4 0h6m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h2m1 0h4m2 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m3 0h1m2 0h1m3 0h2m-22 1h1m1 0h1m1 0h4m2 0h5m5 0h1m1 0h5m1 0h2m1 0h1m-33 1h2m2 0h1m2 0h1m6 0h2m1 0h1m2 0h1m1 0h1m1 0h4m3 0h2m-33 1h1m4 0h2m1 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h5m1 0h3m-33 1h1m2 0h1m3 0h3m2 0h1m1 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m3 0h2m5 0h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m-33 1h4m1 0h3m1 0h1m2 0h3m3 0h2m1 0h3m1 0h2m4 0h1m-32 1h1m3 0h2m1 0h3m2 0h4m1 0h2m1 0h5m1 0h3m2 0h1m-32 1h1m3 0h1m1 0h1m1 0h3m2 0h2m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h2m8 0h1m3 0h3m3 0h2m3 0h1m1 0h1m1 0h1m-27 1h2m5 0h1m1 0h1m1 0h1m3 0h3m2 0h1m4 0h3m-33 1h1m1 0h2m3 0h2m3 0h1m2 0h5m1 0h1m2 0h1m1 0h2m3 0h2m-33 1h2m2 0h1m1 0h2m4 0h2m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m-29 1h2m2 0h1m1 0h2m2 0h3m1 0h2m1 0h2m1 0h3m2 0h1m1 0h2m-33 1h2m1 0h2m1 0h1m1 0h1m1 0h4m2 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-32 1h1m5 0h4m2 0h1m2 0h1m1 0h4m1 0h1m3 0h3m2 0h1m-33 1h1m1 0h1m3 0h1m1 0h4m4 0h3m2 0h1m2 0h5m-21 1h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m3 0h2m2 0h1m-33 1h7m1 0h2m3 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h1m3 0h2m3 0h2m1 0h3m1 0h1m3 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h5m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m1 0h3m1 0h1m2 0h2m2 0h4m1 0h1m3 0h4m2 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h4m2 0h1m-25 1h7m3 0h2m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1"/></svg></div><div><small>Ми в Instagram</small><b>@pizza.brusenky</b></div></div>
+</div>
+</body>
+</html>
