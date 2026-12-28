@@ -140,7 +140,7 @@ address { font-style: normal; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header-h); }
 
 /* the tap always lands on the button itself, not on its icon or text (one Plerdy number, see render.js) */
-.contact-click > * { pointer-events: none; }
+.contact-click > *, .pizza-click > *, .route-click > * { pointer-events: none; }
 .logo { display: inline-flex; align-items: center; gap: 0.625rem; border-radius: 0.5rem; }
 .logo__mark { width: 40px; height: 40px; flex-shrink: 0; }
 .logo__mark--seal { width: 64px; height: 64px; }

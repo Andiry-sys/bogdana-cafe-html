@@ -8,6 +8,8 @@
      view_pizza       — a pizza popup was opened (GA4)
    Plerdy (heatmaps, session recordings) is not here: its code is pasted as is at the end of <head>
    in index.html, menu.html and 404.html. To turn it off, delete that block from all three files.
+   Numbers (plerdy-tracking-id) for Plerdy events and funnels, set in assets/js/render.js:
+     10000000001 call / Viber / Telegram · 10000000002 pizza or pastry card opened · 10000000003 route on the map
    ========================================================================= */
 window.SITE = window.SITE || {};
 

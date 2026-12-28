@@ -113,14 +113,23 @@
     return 'https://t.me/' + String(MS.telegram || '').replace(/^@/, '') + (q ? '?text=' + q : '');
   };
 
-  // Plerdy: every call / Viber / Telegram button shares one class and one number → one event counts them all.
-  // Plerdy overwrites the number on links inside <li> (pizza popups, footer), so it is set again at the tap itself.
-  function markContact(a) { a.classList.add('contact-click'); a.setAttribute('plerdy-tracking-id', '10000000001'); }
-  function watchContactTaps() {
+  // Plerdy counts clicks by "plerdy-tracking-id", so all buttons of one kind share one number → one event / funnel step:
+  var PLERDY = [ // [class, number, elements]
+    ['contact-click', '10000000001', '[data-tel], [data-messenger]'], // call / Viber / Telegram
+    ['pizza-click', '10000000002', '.pcard'],                         // a card opened (pizza or pastry)
+    ['route-click', '10000000003', '[data-maps-route]'],              // "how to get here" links
+  ];
+  function labelForPlerdy() {
+    PLERDY.forEach(function (l) { $$(l[2]).forEach(function (el) { el.classList.add(l[0]); el.setAttribute('plerdy-tracking-id', l[1]); }); });
+  }
+  // Plerdy overwrites the number on some elements (e.g. inside <li>), so it is set again at the tap itself.
+  function watchPlerdyTaps() {
     ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach(function (type) {
       window.addEventListener(type, function (e) {
-        var a = e.target.closest && e.target.closest('.contact-click');
-        if (a) markContact(a);
+        PLERDY.forEach(function (l) {
+          var el = e.target.closest && e.target.closest('.' + l[0]);
+          if (el) el.setAttribute('plerdy-tracking-id', l[1]);
+        });
       }, { capture: true, passive: true });
     });
   }
@@ -133,7 +142,7 @@
   if (document.documentElement.hasAttribute('data-prerendered')) {
     $$('img[srcset*="-1200.webp"]').forEach(function (img) { photoFallback(img, img.getAttribute('src').replace(/-800\.webp$/, '')); });
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-    watchContactTaps();
+    watchPlerdyTaps();
     document.documentElement.classList.add('ready');
     return;
   }
@@ -339,8 +348,8 @@
     a.setAttribute('href', S.messengerUrl(kind, S.common.messengers && S.common.messengers.orderText));
     if (kind === 'telegram') { a.target = '_blank'; a.rel = 'noopener'; }
   });
-  $$('[data-tel], [data-messenger]').forEach(markContact);
-  watchContactTaps();
+  labelForPlerdy();
+  watchPlerdyTaps();
   $$('.msg-btns').forEach(function (box) { if (!box.children.length) (box.closest('.hero__msg') || box).remove(); });
   $$('[data-phone]').forEach(function (el) { el.textContent = nbsp(C.phoneDisplay || ''); });
   $$('[data-maps-route]').forEach(function (a) { a.href = LINKS.route; });
