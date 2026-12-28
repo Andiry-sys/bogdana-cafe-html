@@ -579,7 +579,7 @@ html[data-open-now="false"] .live-dot::before { opacity: 0; animation: none; }
 /* Content is filled by assets/js/render.js right after the HTML loads. Until then it's hidden
    (prevents jumping layout). Safety net: shows itself after 2.5 s even if a script fails. */
 @media (prefers-reduced-motion: no-preference) {
-  .js:not(.ready) main, .js:not(.ready) .site-footer { visibility: hidden; animation: reveal-anyway 0s 2.5s forwards; }
+  .js:not(.ready):not([data-prerendered]) main, .js:not(.ready):not([data-prerendered]) .site-footer { visibility: hidden; animation: reveal-anyway 0s 2.5s forwards; }
 }
 @keyframes reveal-anyway { to { visibility: visible; } }
 

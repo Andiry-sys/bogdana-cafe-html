@@ -32,6 +32,8 @@ Each `data/*.js` file assigns a branch of a global `window.SITE` object (`SITE.c
 the `{placeholder}` variables (`{readyMinutes}`, `{street}`, `{priceMin}`…) are documented at the top of `render.js`.
 To change a text, edit `data/`; to change layout, edit the HTML; `render.js` rarely needs touching.
 
+In `render.js` use only DOM features that also work in linkedom (e.g. `setAttribute('loading', …)`, not `img.loading = …`).
+
 Script order matters and is the same in `index.html` and `menu.html`: `data/*.js` → `render.js` (classic, blocking)
 → `main.js` (`defer`, behaviour: open/closed badge from hours, pizza `<dialog>` popups with swipe/arrows and
 `#id` deep links, category chips, analytics events `call_click` / `messenger_click` / `view_pizza`, Viber/Telegram
@@ -42,7 +44,9 @@ from the same `data/` files. Only `<title>`, description, canonical and Open Gra
 `<head>`. The domain is hard-coded in the HTML `<head>`, `robots.txt` and `sitemap.xml`.
 
 **Build/publish:** `tools/build-site.mjs` copies public files to `_site/` (skips tools/, docs/, README, .github…) and
-inlines `style.css` plus every non-deferred `data/`/`assets/js/` script into each page for speed. Source files stay
+**fills every page with the texts** (runs `render.js` at build time in the vendored `tools/vendor/linkedom.mjs` DOM, so
+Google/SEO checkers see everything without JavaScript; `<html data-prerendered>` makes `render.js` in the browser do only its
+live parts), then inlines `style.css` plus every non-deferred `data/`/`assets/js/` script into each page for speed. Source files stay
 separate — never inline by hand. Cloudflare (Worker with static assets, `wrangler.jsonc`) builds and deploys every
 commit; `/menu.html` is served as `/menu`. `.github/workflows/deploy.yml` only refreshes Instagram every 6 h via
 `tools/fetch-instagram.mjs` (Behold JSON feed, repo variable `BEHOLD_FEED_URL`) and commits the result —
