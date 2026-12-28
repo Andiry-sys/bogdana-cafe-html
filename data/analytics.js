@@ -6,6 +6,8 @@
      call_click       — tap on the phone number (GA4) / "Contact" (Meta Pixel)
      messenger_click  — tap on Viber / Telegram (GA4)  / "Contact" (Meta Pixel)
      view_pizza       — a pizza popup was opened (GA4)
+   Plerdy (heatmaps, session recordings) is not here: its code is pasted as is at the end of <head>
+   in index.html, menu.html and 404.html. To turn it off, delete that block from all three files.
    ========================================================================= */
 window.SITE = window.SITE || {};
 
