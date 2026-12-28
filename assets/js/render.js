@@ -164,6 +164,7 @@
     var items = get(container.getAttribute('data-list'));
     var tpl = document.getElementById(container.getAttribute('data-tpl'));
     if (!Array.isArray(items) || !tpl) return warn(container.getAttribute('data-list'));
+    if (container.hasAttribute('data-prerendered')) container.textContent = ''; // written by tools/build-site.mjs
     items.forEach(function (item, i) {
       if (item && item.closes) item = Object.assign({ time: item.opens + ' – ' + item.closes }, item); // hours
       var frag = tpl.content.cloneNode(true);
