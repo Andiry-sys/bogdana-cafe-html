@@ -315,6 +315,17 @@
     a.href = S.messengerUrl(kind, S.common.messengers && S.common.messengers.orderText);
     if (kind === 'telegram') { a.target = '_blank'; a.rel = 'noopener'; }
   });
+  // Plerdy: every call / Viber / Telegram button shares one class and one number → one event counts them all.
+  // Plerdy overwrites the number on links inside <li> (pizza popups, footer), so it is set again at the tap itself.
+  var CONTACT_ID = '10000000001';
+  function markContact(a) { a.classList.add('contact-click'); a.setAttribute('plerdy-tracking-id', CONTACT_ID); }
+  $$('[data-tel], [data-messenger]').forEach(markContact);
+  ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      var a = e.target.closest && e.target.closest('.contact-click');
+      if (a) markContact(a);
+    }, { capture: true, passive: true });
+  });
   $$('.msg-btns').forEach(function (box) { if (!box.children.length) (box.closest('.hero__msg') || box).remove(); });
   $$('[data-phone]').forEach(function (el) { el.textContent = nbsp(C.phoneDisplay || ''); });
   $$('[data-maps-route]').forEach(function (a) { a.href = LINKS.route; });

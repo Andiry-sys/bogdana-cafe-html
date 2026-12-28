@@ -139,6 +139,8 @@ address { font-style: normal; }
 .site-header[data-scrolled] { background: rgb(251 246 238 / 0.92); box-shadow: 0 1px 0 rgb(34 30 27 / 0.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header-h); }
 
+/* the tap always lands on the button itself, not on its icon or text (one Plerdy number, see render.js) */
+.contact-click > * { pointer-events: none; }
 .logo { display: inline-flex; align-items: center; gap: 0.625rem; border-radius: 0.5rem; }
 .logo__mark { width: 40px; height: 40px; flex-shrink: 0; }
 .logo__mark--seal { width: 64px; height: 64px; }
